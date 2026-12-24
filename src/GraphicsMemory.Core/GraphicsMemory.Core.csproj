@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks><SelfContained>false</SelfContained></PropertyGroup>
+  <ItemGroup><InternalsVisibleTo Include="GraphicsMemory.Tests" /></ItemGroup>
+</Project>

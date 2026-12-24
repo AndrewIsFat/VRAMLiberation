@@ -1,0 +1,10 @@
+<local:StatePage x:Class="GraphicsMemory.App.Pages.HistoryPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:GraphicsMemory.App.Pages" xmlns:ct="using:CommunityToolkit.WinUI.Controls">
+  <ScrollViewer><StackPanel Style="{StaticResource PageBody}">
+    <TextBlock Text="History" Style="{StaticResource PageTitle}" />
+    <InfoBar x:Name="None" IsOpen="True" IsClosable="False" Title="No changes yet" Message="Changes you make appear here, so you can undo them." />
+    <StackPanel x:Name="Items" Spacing="4" />
+    <TextBlock Text="Reset" Style="{StaticResource Section}" />
+    <ct:SettingsCard x:Name="ResetCard" Header="Reset to Windows default"><ct:SettingsCard.HeaderIcon><FontIcon Glyph="&#xE7A7;" /></ct:SettingsCard.HeaderIcon><Button x:Name="ResetButton" Content="Reset" Click="Reset" AutomationProperties.Name="Reset to Windows default" /></ct:SettingsCard>
+    <ct:SettingsCard Header="System Restore" Description="Go back to a restore point"><ct:SettingsCard.HeaderIcon><FontIcon Glyph="&#xEA18;" /></ct:SettingsCard.HeaderIcon><Button Content="Open" Click="OpenRestore" AutomationProperties.Name="Open System Restore" /></ct:SettingsCard>
+  </StackPanel></ScrollViewer>
+</local:StatePage>

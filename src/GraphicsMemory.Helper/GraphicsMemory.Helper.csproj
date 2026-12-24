@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>GraphicsMemory.Helper</AssemblyName>
+    <ApplicationManifest>helper.manifest</ApplicationManifest>
+    <ApplicationIcon>..\GraphicsMemory.App\Assets\app.ico</ApplicationIcon>
+    <AssemblyTitle>Graphics Memory settings</AssemblyTitle>
+    <Product>Graphics Memory</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GraphicsMemory.Core\GraphicsMemory.Core.csproj" />
+    <PackageReference Include="System.Management" Version="10.0.16" />
+  </ItemGroup>
+</Project>

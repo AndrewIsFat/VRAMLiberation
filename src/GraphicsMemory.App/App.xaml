@@ -1,0 +1,27 @@
+<Application x:Class="GraphicsMemory.App.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries><XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" /></ResourceDictionary.MergedDictionaries>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="SegWindows" Color="#257DE0" /><SolidColorBrush x:Key="SegOverlay" Color="#F47230" /><SolidColorBrush x:Key="SegGame" Color="#00B894" /><SolidColorBrush x:Key="SegApps" Color="#F2A600" /><SolidColorBrush x:Key="SegHags" Color="#8A8A8A" /><SolidColorBrush x:Key="SegFree" Color="#E0E0E0" />
+          <SolidColorBrush x:Key="SegTextLight" Color="#FFFFFF" /><SolidColorBrush x:Key="SegTextDark" Color="#1B1B1B" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="SegWindows" Color="#338CED" /><SolidColorBrush x:Key="SegOverlay" Color="#E76624" /><SolidColorBrush x:Key="SegGame" Color="#00A888" /><SolidColorBrush x:Key="SegApps" Color="#D28E05" /><SolidColorBrush x:Key="SegHags" Color="#9A9A9A" /><SolidColorBrush x:Key="SegFree" Color="#454545" />
+          <SolidColorBrush x:Key="SegTextLight" Color="#FFFFFF" /><SolidColorBrush x:Key="SegTextDark" Color="#1B1B1B" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+          <SolidColorBrush x:Key="SegWindows" Color="{ThemeResource SystemColorHighlightColor}" /><SolidColorBrush x:Key="SegOverlay" Color="{ThemeResource SystemColorHighlightColor}" /><SolidColorBrush x:Key="SegGame" Color="{ThemeResource SystemColorHighlightColor}" /><SolidColorBrush x:Key="SegApps" Color="{ThemeResource SystemColorHighlightColor}" /><SolidColorBrush x:Key="SegHags" Color="{ThemeResource SystemColorHighlightColor}" /><SolidColorBrush x:Key="SegFree" Color="{ThemeResource SystemColorButtonFaceColor}" />
+          <SolidColorBrush x:Key="SegTextLight" Color="{ThemeResource SystemColorHighlightTextColor}" /><SolidColorBrush x:Key="SegTextDark" Color="{ThemeResource SystemColorHighlightTextColor}" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" /><Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="4" /><Setter Property="Padding" Value="16" /></Style>
+      <Style x:Key="Sub" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}"><Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+      <Style x:Key="Section" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}"><Setter Property="Margin" Value="1,24,0,6" /><Setter Property="AutomationProperties.HeadingLevel" Value="Level2" /></Style>
+      <Style x:Key="PageTitle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}"><Setter Property="Margin" Value="0,0,0,16" /><Setter Property="AutomationProperties.HeadingLevel" Value="Level1" /></Style>
+      <Style x:Key="PageBody" TargetType="StackPanel"><Setter Property="MaxWidth" Value="1000" /><Setter Property="Margin" Value="36,20,36,36" /><Setter Property="Spacing" Value="4" /></Style>
+      <x:Double x:Key="SettingsCardSpacing">4</x:Double>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

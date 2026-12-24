@@ -1,0 +1,4 @@
+<Project Sdk="MSTest.Sdk/4.5.3">
+  <PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks><TestingExtensionsProfile>None</TestingExtensionsProfile></PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\..\src\GraphicsMemory.Core\GraphicsMemory.Core.csproj" /></ItemGroup>
+</Project>

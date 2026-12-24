@@ -1,0 +1,35 @@
+<local:StatePage x:Class="GraphicsMemory.App.Pages.HomePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:GraphicsMemory.App.Pages" xmlns:app="using:GraphicsMemory.App" xmlns:c="using:GraphicsMemory.App.Controls">
+  <ScrollViewer><StackPanel Style="{StaticResource PageBody}">
+    <TextBlock Text="Overview" Style="{StaticResource PageTitle}" />
+    <InfoBar x:Name="Info" IsOpen="False" Margin="0,0,0,8" CloseButtonClick="CloseInfo"><InfoBar.ActionButton><Button x:Name="InfoButton" Content="Restart now" Click="RestartNow" /></InfoBar.ActionButton></InfoBar>
+    <Border Style="{StaticResource Card}"><StackPanel>
+      <TextBlock x:Name="RoomTitle" Style="{StaticResource Sub}" /><TextBlock x:Name="Room" Style="{StaticResource TitleLargeTextBlockStyle}" /><TextBlock x:Name="InUse" Style="{StaticResource Sub}" Margin="0,0,0,12" />
+      <c:MemoryBar x:Name="Bar" />
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}" BorderThickness="1" Margin="0,8,0,0" Padding="20,16,20,20"><StackPanel>
+      <TextBlock Text="Free up memory" Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
+      <TextBlock x:Name="Sentence" TextWrapping="Wrap" Margin="0,4,0,8" />
+      <ItemsControl x:Name="Ticks"><ItemsControl.ItemContainerTransitions><TransitionCollection /></ItemsControl.ItemContainerTransitions><ItemsControl.ItemTemplate><DataTemplate x:DataType="app:AppRow">
+        <CheckBox IsChecked="{x:Bind Ticked, Mode=OneWay}" Click="Tick" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" MinHeight="44" Padding="8,6,0,6" VerticalContentAlignment="Center" AutomationProperties.Name="{x:Bind TickName, Mode=OneWay}">
+          <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="20" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <Image Source="{x:Bind Icon, Mode=OneWay}" Width="20" Height="20" /><FontIcon Glyph="{x:Bind Glyph}" FontSize="16" Visibility="{x:Bind GlyphShown, Mode=OneWay}" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="{x:Bind Name, Mode=OneWay}" TextTrimming="CharacterEllipsis" /><TextBlock Text="{x:Bind Note, Mode=OneWay}" Style="{StaticResource Sub}" Visibility="{x:Bind NoteShown, Mode=OneWay}" /></StackPanel>
+            <TextBlock Grid.Column="2" Text="{x:Bind Size, Mode=OneWay}" VerticalAlignment="Center" />
+          </Grid>
+        </CheckBox></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+      <Button x:Name="CloseButton" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Right" Margin="0,8,0,0" Click="CloseApps" />
+      <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="0,16,0,12" />
+      <Grid ColumnSpacing="14" RowSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <FontIcon Glyph="&#xEA18;" FontSize="16" /><StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="Reserved by Windows" Style="{StaticResource BodyStrongTextBlockStyle}" /><TextBlock x:Name="ReserveText" Style="{StaticResource Sub}" /></StackPanel><Button x:Name="ReleaseButton" Grid.Column="2" Content="Release" HorizontalAlignment="Stretch" Click="Release" AutomationProperties.Name="Release reserved memory" />
+        <FontIcon Grid.Row="1" Glyph="&#xEC4A;" FontSize="16" /><StackPanel Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="GPU scheduling (HAGS)" Style="{StaticResource BodyStrongTextBlockStyle}" /><TextBlock x:Name="HagsText" Style="{StaticResource Sub}" /></StackPanel><Button x:Name="HagsButton" Grid.Row="1" Grid.Column="2" Content="Check usage" Click="CheckHags" AutomationProperties.Name="Check how much memory HAGS uses" />
+      </Grid>
+      <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="0,12,0,12" />
+      <TextBlock Text="Available for games" Style="{StaticResource Sub}" Margin="0,0,0,6" />
+      <Grid x:Name="Steps" ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition x:Name="Third" /></Grid.ColumnDefinitions>
+        <Border Style="{StaticResource Card}" Padding="12,10"><StackPanel><TextBlock Text="Now" Style="{StaticResource Sub}" /><TextBlock x:Name="Step1" Style="{StaticResource BodyStrongTextBlockStyle}" FontSize="18" LineHeight="26" /></StackPanel></Border>
+        <Border Grid.Column="1" Style="{StaticResource Card}" Padding="12,10"><StackPanel><TextBlock Text="After closing apps" Style="{StaticResource Sub}" /><TextBlock x:Name="Step2" Style="{StaticResource BodyStrongTextBlockStyle}" FontSize="18" LineHeight="26" /></StackPanel></Border>
+        <Border x:Name="Step3Box" Grid.Column="2" Style="{StaticResource Card}" Padding="12,10"><StackPanel><TextBlock x:Name="Step3Title" Style="{StaticResource Sub}" /><TextBlock x:Name="Step3" Style="{StaticResource BodyStrongTextBlockStyle}" FontSize="18" LineHeight="26" /></StackPanel></Border>
+      </Grid>
+    </StackPanel></Border>
+  </StackPanel></ScrollViewer>
+</local:StatePage>
