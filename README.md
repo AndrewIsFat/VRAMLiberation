@@ -5,8 +5,23 @@ Windows keeps in reserve. It looks and works like Windows Settings.
 
 ![Overview, dark and light, with example figures](docs/overview.png)
 
-> **Early version.** Reading the figures and closing apps are tested. Releasing reserved memory, undoing it and the restore
-> point are not yet tested on a real system. See [TESTED.md](TESTED.md).
+> **Early version.** Changing the setting, the restore point, undo and reset are tested on a real Windows 11 machine without a
+> graphics card. The effect after a restart was measured on one 4 GB NVIDIA card only. See [TESTED.md](TESTED.md).
+
+## Download
+
+1. Get `GraphicsMemory-….zip` from [Releases](https://github.com/AndrewIsFat/VRAMLiberation/releases).
+2. Right-click it, **Extract All**. Don't start the app from inside the zip.
+3. Open the folder and double-click `GraphicsMemory.exe`.
+
+You need 64-bit Windows 11 and a graphics card with its own memory. Nothing gets installed. The app is not signed, so Windows can
+show "Windows protected your PC" the first time. GitHub builds the download from the code on this page, and you can also
+[build it yourself](#build-it-yourself).
+
+To remove the app, delete the folder. Two small data folders stay: `%LOCALAPPDATA%\GraphicsMemory` (your choices) and, after the
+first change to reserved memory, `C:\ProgramData\GraphicsMemory` (backups).
+
+Close the app before you play: its own window uses about 40 to 55 MB of graphics memory.
 
 ## What it does
 
@@ -24,20 +39,6 @@ The window runs without admin rights. Only releasing, undoing and resetting ask 
 
 More memory doesn't always mean higher fps.
 
-## Build and start it
-
-You need Windows 11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
-
-    powershell -ExecutionPolicy Bypass -File build.ps1
-
-This runs the tests and writes `dist\GraphicsMemory`. Open that folder and double-click `GraphicsMemory.exe`. The first build
-downloads packages by Microsoft and the .NET Community Toolkit from nuget.org into `.tools\packages` (about 0.5 GB).
-
-Nothing is installed. To remove the app, delete the folder. Two small data folders stay: `%LOCALAPPDATA%\GraphicsMemory`
-(your choices) and, after the first change to reserved memory, `C:\ProgramData\GraphicsMemory` (backups).
-
-Close the app before you play: its own window uses about 40 to 55 MB of graphics memory.
-
 ## Custom values
 
 ![Custom values with a warning, with example figures](docs/custom.png)
@@ -48,11 +49,20 @@ default) the app warns you and lets you go on. 0 % is left out, because what Win
 
 ## Look at other situations
 
-These show made-up figures and change nothing (in a terminal, from `dist\GraphicsMemory`):
+These show made-up figures and change nothing (in a terminal, from the app's folder):
 
     .\GraphicsMemory.exe --example 8gb
 
 Other names: `4gb`, `12gb`, `16gb`, `game`, `restart`, `worked`, `failed`, `custom`, `nocard`. Add `--theme light` or
 `--theme dark`.
+
+## Build it yourself
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+    powershell -ExecutionPolicy Bypass -File build.ps1
+
+This runs the tests and writes `dist\GraphicsMemory`. The first time it downloads packages by Microsoft and the .NET Community
+Toolkit from nuget.org into `.tools\packages` (about 0.5 GB).
 
 How it works inside: [docs/DESIGN.md](docs/DESIGN.md).
