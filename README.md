@@ -1,4 +1,4 @@
-# Graphics Memory
+# VRAM Liberation
 
 A Windows 11 app that shows what is using your graphics card's memory, closes apps you don't need, and releases memory that
 Windows keeps in reserve. It looks and works like Windows Settings.
